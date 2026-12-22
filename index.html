@@ -633,23 +633,16 @@ body.nav-locked {
 }
 
 /* Venue line with map pin, and dress code */
-.timeline-venue {
+.timeline-venue, .dress-code {
   display: flex; align-items: flex-start; gap: 8px;
   margin-top: 12px;
   font-size: 13px; line-height: 1.5;
   color: var(--ink);
   text-decoration: none;
 }
-.timeline-venue svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--burgundy); }
+.timeline-venue svg, .dress-code svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--burgundy); }
+.dress-code { margin-top: 10px; }
 .timeline-venue span { border-bottom: 1px solid var(--gold-dim); }
-.dress-code {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
-  margin-top: 14px;
-  font-size: 13px;
-}
-.dress-code b { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--maroon); }
-.dress-code i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.2); }
-
 /* ==========================================================================
    8. GALLERY
    ========================================================================== */
@@ -1529,7 +1522,10 @@ function buildCalendarLink(event) {
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z"/></svg>
             <span>${ev.venue || VENUE_NAME + ", Gwalior"}</span>
           </a>
-          ${ev.dress ? `<div class="dress-code"><b>Dress Code</b>${ev.dress.colors.map(c => `<i style="background:${c}"></i>`).join("")}<span>${ev.dress.label}</span></div>` : ""}
+          ${ev.dress ? `<div class="dress-code" title="Dress code">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Dress code"><path d="M9.500 7a2.500 2.500 0 1 1 2.500 2.500V11l9 6.200c.9.6.5 1.800-.6 1.800H3.600c-1.100 0-1.500-1.200-.6-1.800L12 11"/></svg>
+            <span>${ev.dress.label}</span>
+          </div>` : ""}
           <div class="timeline-actions">
             <a href="${buildCalendarLink(ev)}" target="_blank" rel="noopener noreferrer">Add to Calendar</a>
             <a href="${mapsLinkFor(ev)}" target="_blank" rel="noopener noreferrer">Get Directions</a>
