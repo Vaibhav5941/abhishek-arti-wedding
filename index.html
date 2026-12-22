@@ -674,8 +674,18 @@ body.nav-locked {
   color: var(--gold-light);
 }
 @media (max-width: 650px) {
-  .album-slide { padding: 8px; }
-  .album-slide::after { inset: 3px; }
+  /* Album uses the full screen width on phones */
+  .album { margin: 30px calc(50% - 50vw) 0; }
+  .album-stage { height: min(132vw, 74vh); }
+  .album-slide { padding: 6px; }
+  .album-slide::after { inset: 2px; }
+  .album-slide img {
+    max-width: calc(100vw - 36px);
+    max-height: calc(min(132vw, 74vh) - 24px);
+  }
+  .album-slide.left  { transform: translate(-50%, -50%) translateX(-11vw) rotate(-5deg) scale(.9); }
+  .album-slide.right { transform: translate(-50%, -50%) translateX(11vw) rotate(5deg) scale(.9); }
+  .album-controls { margin-top: 18px; }
 }
 
 /* Lightbox */
