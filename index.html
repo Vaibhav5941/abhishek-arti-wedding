@@ -602,6 +602,55 @@ body.nav-locked {
 }
 
 /* ==========================================================================
+   PHOTO BACKGROUNDS (Our Celebration + Our Story)
+   ========================================================================== */
+.has-photo { position: relative; isolation: isolate; }
+.photo-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; overflow: clip; background: #2e0d14; }
+/* The photo stays in view while the cards scroll over it (works on phones too) */
+.photo-bg div {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  max-height: 100%;
+  background-size: cover;
+}
+.photo-bg div::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(rgba(46,13,20,.82), rgba(46,13,20,.62) 45%, rgba(46,13,20,.84));
+}
+.has-photo .section-title,
+.has-photo .timeline-day-label { color: var(--cream); text-shadow: 0 2px 14px rgba(0,0,0,.55); }
+.has-photo .section-label { color: var(--gold-light); }
+.has-photo .divider::after { background: transparent; color: var(--gold-light); }
+.has-photo .divider { background: none; }
+.has-photo .timeline-card { background: rgba(255,253,249,.95); }
+.has-photo .timeline-dot { background: #2e0d14; border-color: var(--gold-light); }
+.has-photo .timeline-item.emphasis .timeline-dot { background: var(--gold-light); }
+.intro.has-photo { min-height: 85vh; display: flex; align-items: center; justify-content: center; }
+.intro.has-photo .intro-text { color: var(--white); text-shadow: 0 2px 12px rgba(0,0,0,.7); }
+@media (max-width: 650px) {
+  .intro.has-photo .intro-text { font-size: 21px; }
+}
+
+/* Venue line with map pin, and dress code */
+.timeline-venue {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin-top: 12px;
+  font-size: 13px; line-height: 1.5;
+  color: var(--ink);
+  text-decoration: none;
+}
+.timeline-venue svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--burgundy); }
+.timeline-venue span { border-bottom: 1px solid var(--gold-dim); }
+.dress-code {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.dress-code b { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--maroon); }
+.dress-code i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.2); }
+
+/* ==========================================================================
    8. GALLERY
    ========================================================================== */
 .gallery {
@@ -1055,7 +1104,9 @@ footer {
 </section>
 
 <!-- ================= EVENTS TIMELINE ================= -->
-<section class="events" id="events">
+<section class="events has-photo" id="events">
+  <!-- Background photo: change the file name here -->
+  <div class="photo-bg" aria-hidden="true"><div style="background-image:url('media/WhatsApp Image 2026-12-22 at 1.15.48 PM.jpeg'); background-position:center 25%;"></div></div>
   <div class="container">
     <div class="reveal">
       <div class="section-label">The Celebrations</div>
@@ -1067,7 +1118,9 @@ footer {
 </section>
 
 <!-- ================= OUR STORY ================= -->
-<section class="intro" id="story">
+<section class="intro has-photo" id="story">
+  <!-- Background photo: change the file name here -->
+  <div class="photo-bg" aria-hidden="true"><div style="background-image:url('media/WhatsApp Image 2026-12-22 at 1.39.46 PM.jpeg'); background-position:center 25%;"></div></div>
   <div class="container reveal">
     <div class="section-label">With Love</div>
     <h2 class="section-title">Our Story</h2>
@@ -1246,9 +1299,9 @@ const MAPS_LINK = "https://maps.app.goo.gl/x8V8CE73GoVRWYbX7";
 
 /* Wedding events — edit here only. isoStart uses IST offset (+05:30). */
 const weddingEvents = [
-   { id: "mehendi", name: "Mehendi", date: "1 March 2027", time: "12:00 PM", isoStart: "2027-03-01T12:00:00+05:30", durationHours: 2, icon: "✦", description: "Intricate henna traditions and a festive family gathering." },
-  { id: "sangeet", name: "Sangeet", date: "2 March 2027", time: "8:00 PM",  isoStart: "2027-03-02T18:00:00+05:30", durationHours: 3, icon: "♪", description: "An evening of music, dance and celebration with loved ones." },
-   { id: "haldi",   name: "Haldi",   date: "3 March 2027", time: "11:00 AM", isoStart: "2027-03-03T11:00:00+05:30", durationHours: 2, icon: "✦", description: "A joyful morning ritual of turmeric, laughter and blessings." },
+   { id: "mehendi", name: "Mehendi", venue: "312, Suresh Nagar, Gwalior", date: "1 March 2027", time: "12:00 PM", isoStart: "2027-03-01T12:00:00+05:30", durationHours: 2, icon: "✦", description: "Intricate henna traditions and a festive family gathering." },
+  { id: "sangeet", name: "Sangeet", dress: { label: "Black or Blue", colors: ["#111111", "#1f4e9c"] }, date: "2 March 2027", time: "8:00 PM",  isoStart: "2027-03-02T20:00:00+05:30", durationHours: 3, icon: "♪", description: "An evening of music, dance and celebration with loved ones." },
+   { id: "haldi",   name: "Haldi",   dress: { label: "Yellow", colors: ["#f2c200"] },   date: "3 March 2027", time: "11:00 AM", isoStart: "2027-03-03T11:00:00+05:30", durationHours: 2, icon: "✦", description: "A joyful morning ritual of turmeric, laughter and blessings." },
   { id: "wedding", name: "Wedding", date: "3 March 2027", time: "7:00 PM",  isoStart: "2027-03-03T19:00:00+05:30", durationHours: 3, icon: "♡", description: "The sacred union of Abhishek & Arti.", emphasis: true },
   { id: "phere",   name: "Phere",   date: "3 March 2027", time: "11:00 PM", isoStart: "2027-03-03T23:00:00+05:30", durationHours: 2, icon: "◈", description: "The holy vows exchanged around the sacred fire.", emphasis: true }
 ];
@@ -1431,15 +1484,21 @@ try {
 function toGCalTimestamp(date) {
   return date.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
 }
+function mapsLinkFor(event) {
+  return event.venue
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.venue)}`
+    : MAPS_LINK;
+}
 function buildCalendarLink(event) {
   const start = new Date(event.isoStart);
   const end = new Date(start.getTime() + event.durationHours * 3600 * 1000);
+  const dress = event.dress ? ` Dress code: ${event.dress.label}.` : "";
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: `${event.name} — Aarti & Abhishek`,
     dates: `${toGCalTimestamp(start)}/${toGCalTimestamp(end)}`,
-    details: `${event.description} Join us at ${VENUE_NAME}.`,
-    location: `${VENUE_NAME}, ${VENUE_ADDRESS}`,
+    details: `${event.description}${dress} Join us at ${event.venue || VENUE_NAME}.`,
+    location: event.venue || `${VENUE_NAME}, ${VENUE_ADDRESS}`,
     ctz: "Asia/Kolkata"
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
@@ -1465,10 +1524,15 @@ function buildCalendarLink(event) {
         <div class="timeline-card">
           <div class="timeline-meta">${ev.date} · ${ev.time}</div>
           <div class="timeline-name">${ev.icon} ${ev.name}</div>
-          <p class="timeline-desc">${ev.description}<br>${VENUE_NAME}</p>
+          <p class="timeline-desc">${ev.description}</p>
+          <a class="timeline-venue" href="${mapsLinkFor(ev)}" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z"/></svg>
+            <span>${ev.venue || VENUE_NAME + ", Gwalior"}</span>
+          </a>
+          ${ev.dress ? `<div class="dress-code"><b>Dress Code</b>${ev.dress.colors.map(c => `<i style="background:${c}"></i>`).join("")}<span>${ev.dress.label}</span></div>` : ""}
           <div class="timeline-actions">
             <a href="${buildCalendarLink(ev)}" target="_blank" rel="noopener noreferrer">Add to Calendar</a>
-            <a href="${MAPS_LINK}" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            <a href="${mapsLinkFor(ev)}" target="_blank" rel="noopener noreferrer">Get Directions</a>
           </div>
         </div>
       </div>`;
@@ -1788,6 +1852,7 @@ function buildCalendarLink(event) {
 (function setupShare() {
   const shareBtn = document.getElementById("shareBtn");
   const whatsappBtn = document.getElementById("whatsappBtn");
+  if (!shareBtn || !whatsappBtn) return;
 
   function shareMessage() {
     return `You're invited to celebrate the wedding of Abhishek & Arti. \u2764\ufe0f\n\n3 March 2027\nEkana Banquet & Resort, Gwalior\n\nOpen the invitation:\n${window.location.href}`;
