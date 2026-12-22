@@ -970,7 +970,7 @@ footer {
       <span class="hero-amp">&amp;</span>
       Arti
     </div>
-    <div class="hero-date">21 March 2027</div>
+    <div class="hero-date">3 March 2027</div>
     <p class="hero-line">Together with their families, they invite you to celebrate their beautiful beginning.</p>
     <div class="hero-btn">
       <a href="#countdown" class="btn">Explore Invitation</a>
@@ -1170,7 +1170,7 @@ footer {
 <section class="closing">
   <div class="container reveal">
     <div class="closing-names">Abhishek &amp; Arti</div>
-    <div class="closing-date">21 March 2027</div>
+    <div class="closing-date">3 March 2027</div>
     <p class="closing-line">Two hearts, one beautiful beginning.</p>
     <div class="closing-divider"></div>
   </div>
@@ -1195,21 +1195,23 @@ const MAPS_LINK = "https://maps.app.goo.gl/x8V8CE73GoVRWYbX7";
 
 /* Wedding events — edit here only. isoStart uses IST offset (+05:30). */
 const weddingEvents = [
-  { id: "haldi",   name: "Haldi",   date: "20 March 2027", time: "11:00 AM", isoStart: "2027-03-20T11:00:00+05:30", durationHours: 2, icon: "✦", description: "A joyful morning ritual of turmeric, laughter and blessings." },
-  { id: "sangeet", name: "Sangeet", date: "20 March 2027", time: "6:00 PM",  isoStart: "2027-03-20T18:00:00+05:30", durationHours: 3, icon: "♪", description: "An evening of music, dance and celebration with loved ones." },
-  { id: "mehendi", name: "Mehendi", date: "21 March 2027", time: "12:00 PM", isoStart: "2027-03-21T12:00:00+05:30", durationHours: 2, icon: "✦", description: "Intricate henna traditions and a festive family gathering." },
-  { id: "wedding", name: "Wedding", date: "21 March 2027", time: "7:00 PM",  isoStart: "2027-03-21T19:00:00+05:30", durationHours: 3, icon: "♡", description: "The sacred union of Abhishek & Arti.", emphasis: true },
-  { id: "phere",   name: "Phere",   date: "21 March 2027", time: "11:00 PM", isoStart: "2027-03-21T23:00:00+05:30", durationHours: 2, icon: "◈", description: "The holy vows exchanged around the sacred fire.", emphasis: true }
+  { id: "haldi",   name: "Haldi",   date: "3 March 2027", time: "11:00 AM", isoStart: "2027-03-03T11:00:00+05:30", durationHours: 2, icon: "✦", description: "A joyful morning ritual of turmeric, laughter and blessings." },
+  { id: "sangeet", name: "Sangeet", date: "2 March 2027", time: "8:00 PM",  isoStart: "2027-03-02T18:00:00+05:30", durationHours: 3, icon: "♪", description: "An evening of music, dance and celebration with loved ones." },
+  { id: "mehendi", name: "Mehendi", date: "1 March 2027", time: "12:00 PM", isoStart: "2027-03-01T12:00:00+05:30", durationHours: 2, icon: "✦", description: "Intricate henna traditions and a festive family gathering." },
+  { id: "wedding", name: "Wedding", date: "3 March 2027", time: "7:00 PM",  isoStart: "2027-03-3T19:00:00+05:30", durationHours: 3, icon: "♡", description: "The sacred union of Abhishek & Arti.", emphasis: true },
+  { id: "phere",   name: "Phere",   date: "3 March 2027", time: "11:00 PM", isoStart: "2027-03-03T23:00:00+05:30", durationHours: 2, icon: "◈", description: "The holy vows exchanged around the sacred fire.", emphasis: true }
 ];
 
 /* Gallery images — add more entries here later, e.g.
    { src: "media/photo3.jpg", alt: "Abhishek and Arti" } */
 const galleryImages = [
-  { src: "media/ASP_9173.JPG", alt: "Abhishek and Arti" },
-  { src: "media/1000014324.jpg", alt: "Abhishek and Arti" }
+  { src: "media/WhatsApp Image 2026-12-22 at 1.15.48 PM.jpeg", alt: "Abhishek and Arti" },
+  { src: "media/WhatsApp Image 2026-12-22 at 1.15.49 PM.jpeg", alt: "Abhishek and Arti" }
+   { src: "media/WhatsApp Image 2026-12-22 at 1.15.50 PM.jpeg", alt: "Abhishek and Arti" },
+  { src: "media/WhatsApp Image 2026-12-22 at 1.39.46 PM.jpeg", alt: "Abhishek and Arti" }
 ];
 
-const WEDDING_MOMENT_IST = "2027-03-21T19:00:00+05:30";
+const WEDDING_MOMENT_IST = "2027-03-03T19:00:00+05:30";
 
 /* ==========================================================================
    SUPABASE CLIENT
@@ -1687,7 +1689,7 @@ function buildCalendarLink(event) {
   const whatsappBtn = document.getElementById("whatsappBtn");
 
   function shareMessage() {
-    return `You're invited to celebrate the wedding of Abhishek & Arti. \u2764\ufe0f\n\n21 March 2027\nEkana Banquet & Resort, Gwalior\n\nOpen the invitation:\n${window.location.href}`;
+    return `You're invited to celebrate the wedding of Abhishek & Arti. \u2764\ufe0f\n\n3 March 2027\nEkana Banquet & Resort, Gwalior\n\nOpen the invitation:\n${window.location.href}`;
   }
 
   whatsappBtn.href = `https://wa.me/?text=${encodeURIComponent(shareMessage())}`;
