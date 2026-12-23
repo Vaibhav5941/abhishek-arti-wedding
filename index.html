@@ -1395,31 +1395,33 @@ try {
 (function setupMusic() {
   const music = document.getElementById("weddingMusic");
   const btn = document.getElementById("musicBtn");
+  const EVENTS = ["click", "touchend", "keydown"];
   let started = false;
+  let starting = false;
 
   function startMusic() {
-    if (started) return;
-    started = true;
+    if (started || starting) return;
+    starting = true;
     music.muted = false;
     music.play().then(() => {
+      started = true;
+      starting = false;
       btn.classList.add("playing");
       btn.setAttribute("aria-pressed", "true");
       btn.setAttribute("aria-label", "Pause wedding music");
-    }).catch(() => { started = false; });
+      // Listeners tabhi hatao jab gaana sach mein baj jaye
+      EVENTS.forEach(ev => document.removeEventListener(ev, onInteraction));
+    }).catch(() => { starting = false; });
   }
 
   // Try a single silent autoplay attempt; browsers may allow muted autoplay.
   music.play().catch(() => {});
 
-  function onFirstInteraction() {
+  function onInteraction(e) {
+    if (btn.contains(e.target)) return; // music button khud handle karega
     startMusic();
-    document.removeEventListener("click", onFirstInteraction);
-    document.removeEventListener("touchstart", onFirstInteraction);
-    document.removeEventListener("keydown", onFirstInteraction);
   }
-  document.addEventListener("click", onFirstInteraction, { once: true });
-  document.addEventListener("touchstart", onFirstInteraction, { once: true, passive: true });
-  document.addEventListener("keydown", onFirstInteraction, { once: true });
+  EVENTS.forEach(ev => document.addEventListener(ev, onInteraction, { passive: true }));
 
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
